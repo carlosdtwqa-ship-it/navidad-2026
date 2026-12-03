@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotos Navidad 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festiva y cálida, pero ordenada como una app real
+   IDEA: una cabina de fotos navideña / imprenta de tarjetas
+   PICTURE: la tarjeta 4:5 en vivo es la imagen principal
+   COLOUR+TYPE: verde pino de noche, rojo arándano, dorado; Mountains of Christmas + Nunito
+   LAYOUT: vista previa arriba, botones grandes, bandeja con pestañas; dos columnas >900px */
+:root{color-scheme:dark;--bg:#0c271e;--panel:#123628;--line:#245a44;--ink:#fbf5ea;--mute:#b9cfc3;--red:#d42a3a;--gold:#e9b949}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b4a37,transparent),var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:16px max(4vw,14px) 40px;display:grid;gap:16px}
+header h1{font:700 clamp(34px,7vw,50px)/1.05 'Mountains of Christmas',cursive;margin:0;color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.stage{max-width:520px;width:100%;margin:0 auto}
+#cv{width:100%;aspect-ratio:4/5;display:block;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);touch-action:none;background:#000;cursor:grab}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+.right{display:grid;gap:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px Nunito,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 14px;text-align:center}
+.btn.primary{background:var(--red);border-color:var(--red)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2a1a00;grid-column:1/-1;font-size:17px}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.sw:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.zoom{display:flex;align-items:center;gap:10px;grid-column:1/-1;font-size:14px;color:var(--mute);font-weight:700}
+.zoom input{flex:1;accent-color:var(--gold);height:44px}
+.tray{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{flex:1 0 auto;min-height:48px;padding:0 16px;background:none;border:0;color:var(--mute);font:700 15px Nunito,sans-serif;border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.pane{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.chip{background:#0c271e;border:2px solid transparent;border-radius:12px;padding:6px;color:var(--ink);font:700 13px/1.2 Nunito,sans-serif;cursor:pointer;display:grid;gap:6px;justify-items:center}
+.chip canvas{width:100%;aspect-ratio:4/5;border-radius:8px;display:block}
+.chip[aria-pressed=true]{border-color:var(--gold)}
+.grid.st{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
+.stk{font-size:34px;min-height:60px;align-content:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.txt{min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0c271e;color:var(--ink);font:16px Nunito,sans-serif;padding:0 12px;width:100%}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.2);cursor:pointer}
+.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.toggle input{width:22px;height:22px;accent-color:var(--red)}
+.selbar{display:none;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.selbar.on{display:flex}
+.selbar .btn{min-height:44px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(4,14,10,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:9;overflow:auto}
+.ov.on{display:flex}
+.ov img{max-width:min(100%,460px);max-height:62vh;border-radius:12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.ov p{margin:0;text-align:center;max-width:420px}
+.ov .row{justify-content:center;margin:0}
+.small{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+.btn:disabled{opacity:.6}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}header{grid-column:1/-1}.left{position:sticky;top:16px}}
+</style></head><body>
+<div class="wrap">
+  <header><h1>Navidad 2026</h1><p>Tu cabina de fotos navideña: toma una foto y elige fondo, marco, filtro, stickers y texto.</p></header>
+  <div class="left"><div class="stage">
+    <canvas id="cv" width="1080" height="1350" aria-label="Vista previa de tu foto navideña"></canvas>
+    <p class="hint" id="hint">Arrastra la foto para acomodarla. Toca un sticker para moverlo.</p>
+    <div class="selbar" id="selbar"><button class="btn" id="sBig">Más grande</button><button class="btn" id="sSmall">Más chico</button><button class="btn" id="sDel">Quitar sticker</button></div>
+  </div></div>
+  <div class="right">
+    <div class="actions">
+      <label class="btn primary" for="cam">Tomar foto</label><input id="cam" type="file" accept="image/*" capture="user">
+      <label class="btn" for="gal">Galería</label><input id="gal" type="file" accept="image/*">
+      <button class="btn" id="rot" aria-label="Girar la foto 90 grados">Girar ↻</button>
+      <button class="btn" id="flip" aria-label="Voltear la foto en espejo">Espejo ⇋</button>
+      <div class="zoom"><span>Zoom</span><input id="zoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom de la foto"></div>
+      <button class="btn gold" id="save">Guardar foto</button>
+    </div>
+    <div class="tray">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="pane" id="pane"></div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ov" role="dialog" aria-label="Tu foto lista">
+  <img id="out" alt="Tu foto navideña terminada">
+  <p class="small">También puedes mantener presionada la imagen para guardarla.</p>
+  <div class="row">
+    <button class="btn gold" id="dl" style="grid-column:auto">Descargar</button>
+    <button class="btn primary" id="share" hidden>Compartir</button>
+    <button class="btn" id="copy">Copiar imagen</button>
+  </div>
+  <div class="row" id="albumBox" hidden style="width:min(100%,460px)">
+    <input class="txt" id="who" maxlength="40" placeholder="Tu nombre (opcional)" aria-label="Tu nombre" style="flex:1 1 180px;width:auto">
+    <button class="btn primary" id="send">Enviar al álbum</button>
+  </div>
+  <div class="row"><button class="btn" id="close">Seguir editando</button></div>
+  <p class="small" id="note"></p>
+</div>
+<script>
+{
+/* CONFIGURACIÓN: pega aquí la URL de tu Google Apps Script (termina en /exec)
+   para que las fotos de los invitados se guarden en tu carpeta de Drive. Vacío = sin álbum. */
+const ALBUM_URL='https://script.google.com/macros/s/AKfycbyM3yZD_mk5N-i0I9HjsqNUB3acyvlJ8HlkqameAxO_yfUqElwRN9Y0WpLqvwCP_E2hFQ/exec';
+const W=1080,H=1350,TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),hint=$('hint');
+const st={bg:'bosque',frame:'guirnalda',filter:'normal',snow:true,text:'Feliz Navidad 2026',tc:'#ffffff',stickers:[],sel:-1,zoom:1,px:0,py:0};
+let photo=null,fphoto=null,drag=null,cur='fondos',lastC=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function star(x,cx,cy,R,n=5,ri=.45){x.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?R*ri:R;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath();x.fill()}
+function tree(x,cx,base,h,col){x.fillStyle=col;x.fillRect(cx-h*.05,base-4,h*.1,h*.14);for(let i=0;i<3;i++){const t=base-h*i*.26,w=h*(.42-i*.1);x.beginPath();x.moveTo(cx-w,t);x.lineTo(cx+w,t);x.lineTo(cx,t-h*.42);x.closePath();x.fill()}}
+function flake(x,cx,cy,R){x.save();x.translate(cx,cy);x.lineCap='round';for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-R);x.moveTo(0,-R*.55);x.lineTo(-R*.25,-R*.78);x.moveTo(0,-R*.55);x.lineTo(R*.25,-R*.78);x.stroke()}x.restore()}
+function perim(b,step,cb){const L=2*(b.w+b.h);for(let d=0;d<L;d+=step){let px,py;if(d<b.w){px=b.x+d;py=b.y}else if(d<b.w+b.h){px=b.x+b.w;py=b.y+d-b.w}else if(d<2*b.w+b.h){px=b.x+b.w-(d-b.w-b.h);py=b.y+b.h}else{px=b.x;py=b.y+b.h-(d-2*b.w-b.h)}cb(px,py)}}
+const rect=o=>o.bg==='full'?{x:0,y:0,w:W,h:H}:{x:80,y:140,w:920,h:1000};
+const box=(r,o)=>o.bg==='full'?{x:44,y:44,w:W-88,h:H-88}:r;
+
+/* ---------- Fondos ---------- */
+const BG={
+ bosque(x){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081a33');g.addColorStop(.7,'#1f4d72');g.addColorStop(1,'#3d6f8f');x.fillStyle=g;x.fillRect(0,0,W,H);const R=rng(11);x.fillStyle='#fff';for(let i=0;i<120;i++){x.globalAlpha=.3+R()*.7;x.fillRect(R()*W,R()*H*.6,2+R()*2,2+R()*2)}x.globalAlpha=1;x.save();x.shadowColor='#fff3c4';x.shadowBlur=60;x.fillStyle='#fff6da';x.beginPath();x.arc(940,80,46,0,TAU);x.fill();x.restore();
+  for(let i=0;i<9;i++)tree(x,-40+i*140+R()*40,1215,190+R()*90,'#163f3a');
+  x.fillStyle='#eef6ff';x.beginPath();x.moveTo(0,1230);for(let i=0;i<8;i++)x.quadraticCurveTo(i*135+67,1200+R()*30,(i+1)*135,1230);x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fill();
+  for(let i=0;i<4;i++)tree(x,i<2?R()*170:910+R()*170,1335,150+R()*70,'#0b2a22')},
+ rojo(x){const g=x.createRadialGradient(W/2,H/2,200,W/2,H/2,900);g.addColorStop(0,'#c41a33');g.addColorStop(1,'#6e0a1a');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='rgba(255,214,120,.6)';for(let y=30,k=0;y<H;y+=90,k++)for(let xx=(k%2)*60;xx<W+60;xx+=120)star(x,xx,y,13)},
+ regalo(x){x.fillStyle='#b80f27';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/4);for(let d=-1800;d<1800;d+=150){x.fillStyle='#0f5132';x.fillRect(d,-1800,56,3600);x.fillStyle='#e9b949';x.fillRect(d+72,-1800,8,3600)}x.restore()},
+ estrellas(x){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03061a');g.addColorStop(1,'#1a2160');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let k=0;k<3;k++){const a=x.createLinearGradient(0,150+k*170,0,800+k*170);a.addColorStop(0,'rgba(80,255,170,0)');a.addColorStop(.5,'rgba('+(80+k*40)+',255,'+(170+k*30)+',.3)');a.addColorStop(1,'rgba(80,255,170,0)');x.fillStyle=a;x.beginPath();x.moveTo(0,300+k*160);x.bezierCurveTo(300,100+k*160,700,600+k*120,W,250+k*170);x.lineTo(W,650+k*170);x.bezierCurveTo(700,900,300,500,0,700+k*160);x.closePath();x.fill()}
+  const R=rng(5);x.fillStyle='#fff';for(let i=0;i<260;i++){x.globalAlpha=.3+R()*.7;if(R()<.06)star(x,R()*W,R()*H,8+R()*10,4,.22);else x.fillRect(R()*W,R()*H,1.5+R()*2.5,1.5+R()*2.5)}x.globalAlpha=1},
+ esferas(x){const g=x.createRadialGradient(W/2,300,100,W/2,600,1000);g.addColorStop(0,'#1f5a43');g.addColorStop(1,'#0a281e');x.fillStyle=g;x.fillRect(0,0,W,H);const R=rng(9),C=['#d42a3a','#e9b949','#c9d6df','#2f8f6a'];
+  for(let i=0;i<11;i++){const cx=45+i*98+R()*16,len=16+R()*40,rad=26+R()*12,c=C[i%4];x.strokeStyle='rgba(233,185,73,.8)';x.lineWidth=2;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,len);x.stroke();x.fillStyle='#c9a44a';x.fillRect(cx-8,len-2,16,10);x.fillStyle=c;x.beginPath();x.arc(cx,len+6+rad,rad,0,TAU);x.fill();const h=x.createRadialGradient(cx-rad*.35,len+6+rad*.6,1,cx,len+6+rad,rad);h.addColorStop(0,'rgba(255,255,255,.85)');h.addColorStop(.35,'rgba(255,255,255,0)');h.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=h;x.beginPath();x.arc(cx,len+6+rad,rad,0,TAU);x.fill()}
+  x.fillStyle='rgba(233,185,73,.75)';for(let i=0;i<70;i++)star(x,R()*W,R()*H,3+R()*6,4,.3)},
+ full(x){x.fillStyle='#111';x.fillRect(0,0,W,H)}
+};
+/* ---------- Marcos ---------- */
+const FR={
+ ninguno:{},
+ polaroid:{under(x,r,o){if(o.bg==='full')return;x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=40;x.shadowOffsetY=14;x.fillStyle='#fffdf7';x.fillRect(r.x-26,r.y-26,r.w+52,r.h+52);x.restore()},
+  over(x,r,o){if(o.bg!=='full')return;x.strokeStyle='#fffdf7';x.lineWidth=80;x.strokeRect(0,0,W,H)}},
+ guirnalda:{over(x,r,o){const b=box(r,o),R=rng(3),G=['#0d3b22','#17552f','#2a7a45'];x.lineCap='round';perim(b,8,(px,py)=>{for(let k=0;k<3;k++){const a=R()*TAU,l=16+R()*20;x.strokeStyle=G[k];x.lineWidth=5;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}});
+  const C=['#ff4d5e','#ffd54a','#4fc3ff','#7dff9a','#ff9de0'];let i=0;x.save();perim(b,72,(px,py)=>{const c=C[i++%5];x.shadowColor=c;x.shadowBlur=26;x.fillStyle=c;x.beginPath();x.ellipse(px,py+6,11,15,0,0,TAU);x.fill()});x.restore()}},
+ baston:{over(x,r,o){const b=box(r,o),t=17;x.save();x.beginPath();x.rect(b.x-t,b.y-t,b.w+2*t,b.h+2*t);x.rect(b.x+t,b.y+t,b.w-2*t,b.h-2*t);x.clip('evenodd');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#d0122b';x.lineWidth=18;for(let d=-H;d<W+H;d+=46){x.beginPath();x.moveTo(d,0);x.lineTo(d+H,H);x.stroke()}x.restore()}},
+ dorado:{over(x,r,o){const b=box(r,o),g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f7df8f');g.addColorStop(.5,'#c9932c');g.addColorStop(1,'#f3d47a');x.strokeStyle=g;x.lineWidth=14;x.strokeRect(b.x,b.y,b.w,b.h);x.lineWidth=3;x.strokeRect(b.x+22,b.y+22,b.w-44,b.h-44);x.fillStyle=g;[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].forEach(p=>star(x,p[0],p[1],34));
+  const pw=220,ph=64,py=b.y-ph/2;rr(x,W/2-pw/2,py,pw,ph,32);x.fill();x.fillStyle='#3a2600';x.font='800 40px Nunito, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('2026',W/2,py+ph/2+2)}},
+ copos:{over(x,r,o){const b=box(r,o);x.strokeStyle='rgba(255,255,255,.92)';x.lineWidth=30;x.strokeRect(b.x,b.y,b.w,b.h);x.strokeStyle='#7fbbe6';x.lineWidth=6;[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]].forEach(p=>flake(x,b.x+b.w*p[0],b.y+b.h*p[1],34))}}
+};
+/* ---------- Filtros ---------- */
+const F={normal:null,
+ calido:(r,g,b)=>[r*1.08+12,g*1.02+4,b*.86],
+ frio:(r,g,b)=>[r*.9,g*.98+4,b*1.1+16],
+ vintage:(r,g,b)=>{const s=.393*r+.769*g+.189*b,t=.349*r+.686*g+.168*b,u=.272*r+.534*g+.131*b;return[r*.4+s*.54+18,g*.4+t*.54+12,b*.4+u*.54]},
+ bn:(r,g,b)=>{const l=(.299*r+.587*g+.114*b-128)*1.15+128;return[l,l,l]},
+ brillo:(r,g,b)=>{const l=.299*r+.587*g+.114*b;return[(l+(r-l)*1.3)*1.06+8,(l+(g-l)*1.3)*1.06+8,(l+(b-l)*1.3)*1.06+8]}};
+function filt(src,fn){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);if(fn){const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const v=fn(a[i],a[i+1],a[i+2]);a[i]=v[0];a[i+1]=v[1];a[i+2]=v[2]}x.putImageData(d,0,0)}return c}
+
+/* ---------- Dibujo ---------- */
+function placeholder(x,r,o){const g=x.createLinearGradient(0,r.y,0,r.y+r.h);g.addColorStop(0,'#d7e8df');g.addColorStop(1,'#8fb3a3');x.fillStyle=g;x.fillRect(r.x,r.y,r.w,r.h);x.fillStyle='rgba(12,39,30,.3)';const cx=r.x+r.w/2,s=Math.min(r.w,r.h)*.17;x.beginPath();x.arc(cx,r.y+r.h*.45,s,0,TAU);x.fill();x.beginPath();x.ellipse(cx,r.y+r.h+s*.5,s*2.2,s*1.9,0,Math.PI,TAU);x.fill();
+ if(!o.thumb){x.fillStyle='#0c271e';x.font='800 46px Nunito, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Toca «Tomar foto»',cx,r.y+r.h*.14)}}
+function drawPhoto(x,r,o){const src=o.raw?photo:fphoto;x.save();x.beginPath();x.rect(r.x,r.y,r.w,r.h);x.clip();if(!src)placeholder(x,r,o);else{const s=Math.max(r.w/src.width,r.h/src.height)*o.zoom,dw=src.width*s,dh=src.height*s,mx=(dw-r.w)/2,my=(dh-r.h)/2;if(o===st){st.px=clamp(st.px,-mx,mx);st.py=clamp(st.py,-my,my)}x.drawImage(src,r.x+(r.w-dw)/2+clamp(o.px,-mx,mx),r.y+(r.h-dh)/2+clamp(o.py,-my,my),dw,dh)}x.restore()}
+function snow(x){const R=rng(7);x.fillStyle='#fff';for(let i=0;i<170;i++){x.globalAlpha=.45+R()*.5;x.beginPath();x.arc(R()*W,R()*H,2+R()*5.5,0,TAU);x.fill()}x.globalAlpha=1}
+function drawText(x,o){const t=o.text.trim();if(!t)return;let n=96;const f=()=>x.font='700 '+n+'px "Mountains of Christmas", cursive';f();while(x.measureText(t).width>960&&n>40){n-=4;f()}x.textAlign='center';x.textBaseline='middle';x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;x.shadowOffsetY=4;x.fillStyle=o.tc;x.fillText(t,W/2,o.bg==='full'?H-120:1252);x.restore()}
+function drawStickers(x,o){o.stickers.forEach((s,i)=>{x.font=s.s+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(s.e,s.x,s.y);if(i===o.sel&&!o.exp){x.save();x.setLineDash([14,10]);x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(s.x,s.y,s.s*.62,0,TAU);x.stroke();x.restore()}})}
+function render(c,o){const x=c.getContext('2d'),k=c.width/W;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);const r=rect(o),fr=FR[o.frame];BG[o.bg](x);if(fr.under)fr.under(x,r,o);drawPhoto(x,r,o);if(fr.over)fr.over(x,r,o);if(o.snow)snow(x);drawText(x,o);drawStickers(x,o)}
+const draw=()=>{render(cv,st);$('selbar').classList.toggle('on',st.sel>=0)};
+
+/* ---------- Bandeja ---------- */
+const L={fondos:[['bosque','Bosque nevado'],['estrellas','Noche de auroras'],['esferas','Esferas'],['rojo','Rojo festivo'],['regalo','Papel de regalo'],['full','Foto completa']],
+ marcos:[['guirnalda','Guirnalda'],['dorado','Dorado 2026'],['baston','Bastón'],['copos','Copos'],['polaroid','Polaroid'],['ninguno','Sin marco']],
+ filtros:[['normal','Normal'],['brillo','Brillo'],['calido','Cálido'],['frio','Frío'],['vintage','Vintage'],['bn','Blanco y negro']]};
+const KEY={fondos:'bg',marcos:'frame',filtros:'filter'};
+const STK=['🎅','🤶','🦌','⛄','🎄','🎁','⭐','🔔','❄️','🍪','🧦','🎀','🕯️','☕','🌟','🍬','🧣','🐧'];
+const COL=[['#ffffff','Blanco'],['#f3cf6b','Dorado'],['#ff5a66','Rojo'],['#7fe0a6','Verde']];
+const TABS=[['fondos','Fondos'],['marcos','Marcos'],['filtros','Filtros'],['stickers','Stickers'],['texto','Texto']];
+$('tabs').innerHTML=TABS.map(t=>'<button class="tab" role="tab" id="t-'+t[0]+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)pane(b.dataset.t)});
+const mark=(P,v)=>P.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function pane(id){cur=id;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));const P=$('pane');
+ if(KEY[id]){const key=KEY[id];P.innerHTML='<div class="grid">'+L[id].map(a=>'<button class="chip" data-v="'+a[0]+'" aria-pressed="'+(st[key]===a[0])+'"><canvas width="216" height="270"></canvas>'+a[1]+'</button>').join('')+'</div>';
+  P.querySelectorAll('.chip').forEach(b=>{const v=b.dataset.v,c=b.querySelector('canvas'),o=Object.assign({},st,{stickers:[],sel:-1,thumb:true});o[key]=v;
+   if(id==='filtros'){o.raw=true;render(c,o);const f=filt(c,F[v]),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.drawImage(f,0,0)}else render(c,o);
+   b.onclick=()=>{st[key]=v;mark(P,v);if(id==='filtros')refilter();else draw()}})}
+ else if(id==='stickers'){P.innerHTML='<div class="grid st">'+STK.map(e=>'<button class="chip stk" data-e="'+e+'" aria-label="Agregar sticker">'+e+'</button>').join('')+'</div><div class="row"><button class="btn" id="clr">Quitar todos</button><span class="small">Toca uno para agregarlo y luego arrástralo sobre la foto.</span></div>';
+  P.querySelectorAll('.stk').forEach(b=>b.onclick=()=>{st.stickers.push({e:b.dataset.e,x:W/2+(Math.random()-.5)*300,y:H/2+(Math.random()-.5)*300,s:170});st.sel=st.stickers.length-1;draw()});
+  $('clr').onclick=()=>{st.stickers=[];st.sel=-1;draw()}}
+ else{P.innerHTML='<label class="f">Mensaje<input class="txt" id="tx" maxlength="40" value=""></label><div class="row" id="sws">'+COL.map(c=>'<button class="sw" style="background:'+c[0]+'" data-c="'+c[0]+'" aria-label="'+c[1]+'" aria-pressed="'+(st.tc===c[0])+'"></button>').join('')+'</div><div class="row"><label class="toggle"><input type="checkbox" id="sn"'+(st.snow?' checked':'')+'>Nieve cayendo</label></div><div class="row" id="pre"></div>';
+  const tx=$('tx');tx.value=st.text;tx.oninput=()=>{st.text=tx.value;draw()};
+  const PRE=['Feliz Navidad 2026','Felices Fiestas','¡Jo, jo, jo!','Próspero 2027','Navidad en familia'];
+  $('pre').innerHTML=PRE.map(p=>'<button class="btn" data-p="'+p+'">'+p+'</button>').join('');
+  $('pre').onclick=e=>{const b=e.target.closest('[data-p]');if(b){st.text=b.dataset.p;tx.value=st.text;draw()}};
+  $('sws').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;st.tc=b.dataset.c;$('sws').querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b));draw()};
+  $('sn').onchange=e=>{st.snow=e.target.checked;draw()}}}
+function refilter(){if(photo)fphoto=filt(photo,F[st.filter]);draw()}
+
+/* ---------- Foto ---------- */
+function load(file){if(!file)return;const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c;URL.revokeObjectURL(u);st.zoom=1;st.px=st.py=0;$('zoom').value=1;refilter();pane(cur);hint.textContent='Arrastra la foto para acomodarla. Toca un sticker para moverlo.'};
+ im.onerror=()=>{hint.textContent='No se pudo abrir esa imagen. Prueba con otra.'};im.src=u}
+['cam','gal'].forEach(id=>$(id).addEventListener('change',e=>{load(e.target.files[0]);e.target.value=''}));
+function xform(rot){if(!photo){hint.textContent='Primero toma o elige una foto.';return}const c=document.createElement('canvas'),x=c.getContext('2d');
+ if(rot){c.width=photo.height;c.height=photo.width;x.translate(c.width,0);x.rotate(Math.PI/2)}else{c.width=photo.width;c.height=photo.height;x.translate(c.width,0);x.scale(-1,1)}
+ x.drawImage(photo,0,0);photo=c;st.px=rot?0:-st.px;if(rot)st.py=0;refilter();if(KEY[cur])pane(cur)}
+$('rot').onclick=()=>xform(true);
+$('flip').onclick=()=>xform(false);
+$('zoom').addEventListener('input',e=>{st.zoom=+e.target.value;draw()});
+
+/* ---------- Arrastrar ---------- */
+function pt(e){const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
+cv.addEventListener('pointerdown',e=>{const p=pt(e);let hit=-1;for(let i=st.stickers.length-1;i>=0;i--){const s=st.stickers[i];if(Math.hypot(p.x-s.x,p.y-s.y)<s.s*.6){hit=i;break}}
+ st.sel=hit;const s=st.stickers[hit];drag={p:p,ox:s?s.x:st.px,oy:s?s.y:st.py,s:s};try{cv.setPointerCapture(e.pointerId)}catch(_){}draw()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y;if(drag.s){drag.s.x=clamp(drag.ox+dx,0,W);drag.s.y=clamp(drag.oy+dy,0,H)}else{st.px=drag.ox+dx;st.py=drag.oy+dy}draw()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drag=null}));
+$('sBig').onclick=()=>{const s=st.stickers[st.sel];if(s){s.s=Math.min(480,s.s*1.2);draw()}};
+$('sSmall').onclick=()=>{const s=st.stickers[st.sel];if(s){s.s=Math.max(60,s.s/1.2);draw()}};
+$('sDel').onclick=()=>{if(st.sel>=0){st.stickers.splice(st.sel,1);st.sel=-1;draw()}};
+
+/* ---------- Guardar ---------- */
+let lastURL='',lastBlob=null,dlCap;
+const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+if(inClaude)window.claude.use('downloads').then(d=>{dlCap=d}).catch(()=>{});
+if(ALBUM_URL&&!inClaude)$('albumBox').hidden=false;
+const note=t=>{$('note').textContent=t};
+const fname=()=>'Navidad2026_'+new Date().toLocaleString('sv').replace(/\D/g,'').slice(0,14)+'.jpg';
+$('save').onclick=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;render(c,Object.assign({},st,{exp:true}));lastC=c;lastURL=c.toDataURL('image/jpeg',.92);$('out').src=lastURL;note('');lastBlob=null;$('send').disabled=false;$('send').textContent='Enviar al álbum';c.toBlob(b=>{lastBlob=b;
+ try{const f=new File([b],fname(),{type:'image/jpeg'});$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(_){$('share').hidden=true}},'image/jpeg',.92);$('ov').classList.add('on')};
+$('dl').onclick=async()=>{
+ if(inClaude){if(!dlCap){note('Descarga no disponible aquí; mantén presionada la imagen para guardarla.');return}
+  try{await dlCap.save({filename:fname(),data:lastBlob||await (await fetch(lastURL)).blob()});note('Listo, revisa tus descargas.')}catch(_){note('No se descargó. Mantén presionada la imagen para guardarla.')}return}
+ const a=document.createElement('a');a.href=lastBlob?URL.createObjectURL(lastBlob):lastURL;a.download=fname();document.body.appendChild(a);a.click();a.remove();note('Descargada. En iPhone la encuentras en Archivos › Descargas.')};
+$('share').onclick=async()=>{if(!lastBlob)return;try{await navigator.share({files:[new File([lastBlob],fname(),{type:'image/jpeg'})],title:'Navidad 2026'})}catch(e){if(e&&e.name!=='AbortError')note('No se pudo abrir el menú de compartir.')}};
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;b.textContent='Enviando…';
+ try{const r=await fetch(ALBUM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:$('who').value.trim(),image:lastURL})});const j=await r.json().catch(()=>({ok:r.ok}));if(!j.ok)throw 0;note('¡Foto enviada al álbum! 🎄');b.textContent='Enviada ✓'}
+ catch(_){note('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.');b.textContent='Enviar al álbum';b.disabled=false}};
+$('close').onclick=()=>$('ov').classList.remove('on');
+$('copy').onclick=()=>{try{const blob=new Promise(r=>lastC.toBlob(r,'image/png'));navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>{$('note').textContent='Imagen copiada. Pégala en WhatsApp, Instagram o Notas.'},()=>{$('note').textContent='No se pudo copiar aquí; mantén presionada la imagen para guardarla.'})}catch(_){$('note').textContent='No se pudo copiar aquí; mantén presionada la imagen para guardarla.'}};
+
+pane('fondos');draw();
+if(document.fonts)document.fonts.load('700 80px "Mountains of Christmas"').then(()=>{draw();pane(cur)}).catch(()=>{});
+}
+</script>
+</body></html>
